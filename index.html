@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="referrer" content="no-referrer">
+<title>Beer Advent Tasting – Voting</title>
+<!-- Pinned versions + Subresource Integrity: the browser refuses any tampered library -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.17/dist/index.global.js" integrity="sha256-uI84UnGmYttDp3vN02dwxdNvbT5d4Bn6GVUECF7R0DI=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" integrity="sha256-yVBhl8r4CaB1tt7h2g02+xnacVj/6KiOewyWxdhiPJk=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha256-GyLGwEocabdaQcZMfqmSZX6PYo2r1jJJhP/GHDdhpWo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.1/lib/msal-browser.min.js" integrity="sha256-UxCfjF5SVpBvKBq1eVwyOoDKJtN5nvOm43J2fvh7Q+4=" crossorigin="anonymous"></script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#faf7f2;color:#1c1917}
+.serif{font-family:Georgia,"Times New Roman",serif}
+input[type=range]{accent-color:#d97706}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
+.board-scroll{overflow-x:scroll;overflow-y:auto;max-height:70vh;scrollbar-width:auto;scrollbar-color:#d97706 #f5f5f4}.board-scroll::-webkit-scrollbar{height:12px}.board-scroll::-webkit-scrollbar-thumb{background:#d97706;border-radius:6px}.board-scroll::-webkit-scrollbar-track{background:#f5f5f4}.board-scroll thead th{position:sticky;top:0}
+.toast-enter{animation:up .3s ease-out}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<noscript><p style="padding:2rem">This app needs JavaScript enabled.</p></noscript>
+<div id="libError" class="hidden m-6 p-4 rounded-xl bg-rose-100 text-rose-900 text-sm">Could not load the spreadsheet library. You need an internet connection the first time the page opens.</div>
+
+<header class="bg-stone-900 text-amber-50 sticky top-0 z-30 shadow-md">
+ <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex items-center gap-3">
+   <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-stone-950"><i data-lucide="beer" class="w-6 h-6"></i></div>
+   <div><h1 class="serif text-lg font-bold text-amber-300">Beer Advent Tasting</h1>
+    <p class="text-xs text-stone-400 flex items-center gap-1.5"><span id="connectionDot" class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span><span id="connectionLabel">No workbook loaded</span></p></div>
+  </div>
+  <div class="flex items-center gap-2">
+   <button id="toggleSourceBtn" class="text-xs bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 px-3 py-2 rounded-lg flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>Workbook source</button>
+   <button id="downloadUpdatedBtn" class="hidden text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg">Download .xlsx</button>
+  </div>
+ </div>
+</header>
+
+<section id="sourcePanel" class="bg-stone-800 text-stone-100 border-b border-stone-700">
+ <div class="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <div class="bg-stone-900 border border-stone-700 rounded-xl p-4 space-y-3">
+   <h2 class="text-sm font-bold text-amber-300">1 · Shared workbook (default) or another OneDrive file</h2>
+   <label class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold" for="oneDriveUrlInput">OneDrive / SharePoint share link</label>
+   <input id="oneDriveUrlInput" type="url" maxlength="500" spellcheck="false" autocomplete="off" class="w-full text-xs bg-stone-950 border border-stone-700 rounded-lg px-3 py-2">
+   <div class="flex flex-wrap gap-2 text-xs">
+    <button id="openShareBtn" class="bg-stone-700 hover:bg-stone-600 px-3 py-1.5 rounded-lg">Open in Excel Online ↗</button>
+    <button id="resetUrlBtn" class="text-stone-400 hover:text-amber-300 underline">Reset to default file</button>
+    <a id="defaultFileLink" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-amber-300 underline">Default file</a>
+   </div>
+   <div class="border-t border-stone-800 pt-3 space-y-2">
+    <p class="text-xs text-stone-400">Live read/write (optional, needs the page hosted on https and an Entra app with <code>Files.ReadWrite.All</code>):</p>
+    <div class="flex flex-col sm:flex-row gap-2">
+     <input id="msalClientIdInput" type="text" maxlength="36" autocomplete="off" placeholder="Azure App Client ID" class="flex-1 text-xs bg-stone-950 border border-stone-700 rounded-lg px-3 py-2">
+     <button id="connectOneDriveBtn" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-xs px-4 py-2 rounded-lg">Connect &amp; load</button>
+    </div>
+    <p id="oneDriveStatusMsg" class="text-xs text-stone-400"></p>
+   </div>
+  </div>
+  <div class="bg-stone-900 border border-stone-700 rounded-xl p-4 space-y-3">
+   <h2 class="text-sm font-bold text-amber-300">2 · Or pick a local Excel file</h2>
+   <p class="text-xs text-stone-400">Open the shared file, choose <em>File › Save a copy / Download</em>, then select it here (or select any other .xlsx). Needs tabs <strong>December schedule</strong> and <strong>Scores</strong> (dates in column B, tasters Francois–Stefan in columns D–H).</p>
+   <button id="pickFileBtn" type="button" class="bg-stone-700 hover:bg-stone-600 text-xs font-medium px-4 py-2.5 rounded-lg">Choose Excel file…</button><input id="excelFileInput" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden"><p class="text-[11px] text-stone-500 mt-1">In Chrome/Edge votes are saved straight into the chosen file.</p>
+   <p id="fileModeNote" class="hidden text-[11px] text-amber-300">Opened as an attachment: votes are saved to a downloaded copy. Upload it back to the shared OneDrive file (replace) so the group sees your vote.</p>
+  </div>
+ </div>
+</section>
+
+<section id="emptyState" class="max-w-xl mx-auto px-6 py-14 text-center space-y-3">
+ <h2 class="serif text-2xl font-bold">Load the advent workbook to start</h2>
+ <p class="text-sm text-stone-600">Use the shared OneDrive file (default) or choose another Excel file.</p>
+ <button id="emptyOpenSource" class="bg-amber-500 text-stone-950 font-bold text-sm px-5 py-2.5 rounded-xl">Choose workbook</button>
+</section>
+
+<main id="appMain" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+ <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+   <div class="flex items-center gap-2"><label for="dateDisplay" class="text-xs font-bold uppercase tracking-wider text-stone-500">Tasting date</label><span id="todayBadge" class="hidden text-[11px] font-semibold bg-amber-500 text-white px-2 py-0.5 rounded-full">Today</span></div>
+   <div class="flex items-center gap-1.5 mt-1">
+    <button id="prevDayBtn" class="p-1.5 rounded-lg hover:bg-stone-100" title="Previous day" aria-label="Previous day">‹</button>
+    <span class="relative inline-flex"><button id="dateDisplay" type="button" class="font-bold text-stone-900 text-lg border-b-2 border-amber-400 px-1 tabular-nums" title="Choose date">01-Dec</button><input id="datePicker" type="date" min="2020-01-01" max="2100-12-31" tabindex="-1" aria-label="Tasting date" class="absolute inset-0 opacity-0 pointer-events-none w-full"></span>
+    <button id="calendarBtn" class="p-1.5 rounded-lg hover:bg-stone-100" title="Open calendar" aria-label="Open calendar"><i data-lucide="calendar-days" class="w-5 h-5 text-amber-700"></i></button>
+    <button id="nextDayBtn" class="p-1.5 rounded-lg hover:bg-stone-100" title="Next day" aria-label="Next day">›</button>
+    <button id="todayBtn" class="ml-1 text-xs font-semibold text-amber-700 hover:underline">Today</button>
+   </div>
+  </div>
+  <div class="flex items-center gap-3 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs">
+   <div><span class="text-stone-500 block">Taster</span>
+    <div class="flex items-center gap-2 mt-0.5"><select id="userColumnSelect" class="font-semibold bg-white border border-stone-300 rounded-md px-2 py-1 text-xs"></select><span id="existingScorePill" class="text-[11px] px-2 py-0.5 rounded bg-stone-200">—</span></div></div>
+  </div>
+ </div>
+
+ <div class="bg-white rounded-3xl border border-stone-200 shadow-md overflow-hidden">
+  <div class="bg-stone-900 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+   <div class="space-y-2"><span id="beerDayLabel" class="inline-block text-xs font-semibold uppercase tracking-widest text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full"></span>
+    <h2 id="beerNameTitle" class="serif text-3xl sm:text-4xl font-extrabold"></h2><p id="beerSubtitle" class="text-amber-200 text-sm"></p></div>
+   <button id="openVoteBtn" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold px-7 py-4 rounded-2xl shadow-lg">Vote on this beer</button>
+  </div>
+  <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+   <div class="lg:col-span-5 space-y-3"><h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Schedule details</h3><dl id="beerParametersGrid" class="grid gap-2.5"></dl></div>
+   <div class="lg:col-span-7 bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-3"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-900">Beer review (from the internet)</h3><div id="summaryBody" class="text-sm text-stone-700 leading-relaxed space-y-3"></div></div>
+  </div>
+ </div>
+
+ <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-3">
+  <h3 class="text-sm font-bold">Leaderboard – Scores tab</h3>
+  <div class="board-scroll rounded-xl border border-stone-200"><table id="scoresPreviewTable" class="min-w-[900px] w-full text-xs text-left"></table></div>
+ </div>
+</main>
+
+<section id="closedScreen" class="hidden flex-1 max-w-lg mx-auto px-6 py-16 text-center space-y-5">
+ <h2 class="serif text-3xl font-bold">Spreadsheet updated ✔</h2>
+ <p id="closedSummaryText" class="text-sm text-stone-600"></p>
+ <div class="flex flex-wrap justify-center gap-3"><button id="closedDownloadBtn" class="bg-stone-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">Download updated Excel</button><button id="reopenAppBtn" class="text-xs text-stone-500 underline">Back to App (refresh)</button></div>
+</section>
+
+<div id="voteModal" class="hidden fixed inset-0 z-50 bg-stone-950/70 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+ <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden my-auto">
+  <div class="bg-stone-900 text-white px-6 py-4 flex items-center justify-between"><div><span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Scorecard</span><h3 id="modalBeerTitle" class="serif text-xl font-bold"></h3></div><button id="closeModalBtn" class="text-stone-400 hover:text-white text-xl" aria-label="Close">×</button></div>
+  <div id="votingStepRatings" class="p-6 space-y-5">
+   <p class="text-xs text-stone-500">Score each criterion from 1 (poor) to 10 (world-class).</p>
+   <div id="criteriaList" class="space-y-4"></div>
+   <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between"><span class="text-xs font-bold uppercase text-amber-900">Average</span><span class="text-3xl font-extrabold text-amber-600"><span id="liveAverageDisplay"></span>/10</span></div>
+   <div class="flex justify-end gap-3"><button id="cancelVoteBtn" class="px-4 py-2.5 text-xs font-semibold text-stone-600">Cancel</button><button id="reviewVoteBtn" class="bg-amber-500 hover:bg-amber-400 font-bold text-sm px-6 py-2.5 rounded-xl">Review →</button></div>
+  </div>
+  <div id="votingStepConfirm" class="hidden p-6 space-y-5">
+   <div class="text-center bg-amber-50 border border-amber-200 rounded-2xl p-5"><span class="text-xs font-bold uppercase text-amber-800">Your mark</span><div id="finalAverageBig" class="text-5xl font-extrabold py-1"></div><p id="criteriaBreakdownText" class="text-xs text-stone-500"></p></div>
+   <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
+    <div class="flex items-center justify-between"><span class="text-xs font-bold">Target cell</span><span id="targetCellBadge" class="text-[11px] font-mono bg-amber-100 px-2 py-0.5 rounded"></span></div>
+    <p id="confirmDayText" class="text-xs text-stone-600"></p>
+    <label class="block text-[11px] font-semibold text-stone-600" for="confirmUserColSelect">Taster column</label>
+    <select id="confirmUserColSelect" class="w-full text-xs bg-white border border-stone-300 rounded-lg px-2.5 py-2"></select>
+       </div>
+   <div class="flex justify-between gap-3"><button id="reVoteBtn" class="px-4 py-2.5 text-xs font-bold bg-stone-100 rounded-xl">Re-vote</button><button id="confirmSaveBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-6 py-3 rounded-xl">Confirm &amp; save</button></div>
+  </div>
+ </div>
+</div>
+<div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<script>'use strict';
+(function () {
+  // ======================================================================
+  // CONFIG
+  // ======================================================================
+  const DEFAULT_SHARE_URL = "https://1drv.ms/x/c/c18cfba15157fe3b/IQCBbMkvY4RHRIgM1OXkvnpMAbOySQxw79h47yLSpzg_-r8?e=R5y2ps";
+  // Optional: paste your Entra/Azure app Client ID here so testers don't have to type it.
+  const DEFAULT_CLIENT_ID = "";
+  const SCHEDULE_TAB = "December schedule";
+  const SCORES_TAB = "Scores";
+  const MAX_FILE_BYTES = 5 * 1024 * 1024;           // 5 MB cap for uploaded workbooks
+  const ALLOWED_SHARE_HOSTS = [/^1drv\.ms$/i, /^onedrive\.live\.com$/i, /(^|\.)sharepoint\.com$/i];
+  const GRAPH = "https://graph.microsoft.com/v1.0";
+  const LS_KEY = "beerAdvent.settings.v2";
+
+  // Fixed tasters -> Scores tab columns D..H (0-based index 3..7). Row = match of Tasting date vs column B.
+  const TASTERS = [
+    { name: 'Francois', col: 3 }, { name: 'Jeremy', col: 4 }, { name: 'Lawrence', col: 5 },
+    { name: 'Philippe', col: 6 }, { name: 'Stefan', col: 7 }
+  ];
+  const DATE_COL = 1; // column B
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  function tasterCol(name) {
+    const t = TASTERS.find(x => x.name === name); if (!t) return -1;
+    const hdr = state.scoresMatrix[0] || [];
+    if (norm(hdr[t.col]) === norm(t.name) || norm(hdr[t.col]) === '') return t.col;
+    const found = hdr.findIndex(h => norm(h) === norm(t.name));   // header moved? follow the name
+    return found > 0 ? found : t.col;
+  }
+
+  const CRITERIA = [
+    { id: 'appearance', label: 'Appearance', hint: 'Colour, clarity, head retention & lacing', value: 7 },
+    { id: 'aroma', label: 'Aroma', hint: 'Hops, malt, yeast esters & complexity', value: 7 },
+    { id: 'flavor', label: 'Flavour', hint: 'Balance of bitterness, sweetness & finish', value: 7 },
+    { id: 'mouthfeel', label: 'Mouthfeel', hint: 'Body, carbonation, warmth & texture', value: 7 },
+    { id: 'overall', label: 'Overall Impression', hint: 'Drinkability, style accuracy & memorability', value: 7 }
+  ];
+
+  const state = {
+    workbook: null, scheduleRows: [], scoresMatrix: [],
+    selectedIso: todayIso(), selectedDayIndex: -1, selectedTaster: '',
+    sourceMode: 'none', sourceName: '', oneDrive: null, busy: false, fileHandle: null
+  };
+
+  // ======================================================================
+  // SMALL HELPERS
+  // ======================================================================
+  const $ = (id) => document.getElementById(id);
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function todayIso() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; } // LOCAL date, not UTC
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // Single date format for the whole app: DD-MMM (e.g. 01-Dec)
+  function isoToDisplay(iso) {
+    if (!iso) return '';
+    const [, m, d] = iso.split('-').map(Number);
+    return `${pad(d)}-${MONTHS[m - 1]}`;
+  }
+  function loadSettings() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function saveSettings(patch) { try { localStorage.setItem(LS_KEY, JSON.stringify(Object.assign(loadSettings(), patch))); } catch (_) {} }
+
+  function toast(message, type) {
+    const colors = type === 'success' ? 'bg-emerald-600 border-emerald-500' : type === 'error' ? 'bg-rose-600 border-rose-500' : 'bg-stone-900 border-stone-700';
+    const t = el('div', `toast-enter pointer-events-auto border px-4 py-3 rounded-xl shadow-lg text-xs font-semibold text-white max-w-sm ${colors}`, String(message));
+    $('toastContainer').appendChild(t);
+    setTimeout(() => t.remove(), 5000);
+  }
+
+  // Neutralise spreadsheet formula injection in any free text we write
+  function safeCellText(s) {
+    s = String(s).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 40);
+    return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  }
+
+  function validateShareUrl(raw) {
+    let u; try { u = new URL(String(raw).trim()); } catch (_) { throw new Error('That is not a valid URL.'); }
+    if (u.protocol !== 'https:') throw new Error('Only https:// links are allowed.');
+    if (!ALLOWED_SHARE_HOSTS.some(rx => rx.test(u.hostname))) throw new Error('Only OneDrive / SharePoint share links are allowed.');
+    return u.toString();
+  }
+
+  // ======================================================================
+  // DATE / DAY PARSING (handles Excel serial dates, ISO, dd/mm/yyyy, "Day 5")
+  // ======================================================================
+  function excelSerialToIso(n) {
+    const p = XLSX.SSF.parse_date_code(n);
+    return p ? `${p.y}-${pad(p.m)}-${pad(p.d)}` : null;
+  }
+  function valueToIso(v) {
+    if (v === null || v === undefined || v === '') return null;
+    if (v instanceof Date && !isNaN(v)) return `${v.getFullYear()}-${pad(v.getMonth() + 1)}-${pad(v.getDate())}`;
+    const s = String(v).trim();
+    if (typeof v === 'number' || /^\d{5}(\.\d+)?$/.test(s)) {           // Excel serial, e.g. 46357 = 01-Dec-2026
+      const n = Number(s); return (n > 20000 && n < 80000) ? excelSerialToIso(Math.floor(n)) : null;
+    }
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+    m = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/);          // Australian dd/mm/yyyy
+    if (m) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${pad(m[2])}-${pad(m[1])}`;
+    m = s.match(/^(\d{1,2})[\s\-\/]*([A-Za-z]{3})[A-Za-z]*\.?(?:[\s\-\/,]*(\d{2,4}))?$/); // 01-Dec, 1 Dec 2026, 01-Dec-26
+    if (m) {
+      const mi = MONTHS.findIndex(x => x.toLowerCase() === m[2].toLowerCase());
+      if (mi >= 0) {
+        const y = m[3] ? (m[3].length === 2 ? '20' + m[3] : m[3]) : state.selectedIso.slice(0, 4); // no year -> year of chosen date
+        return `${y}-${pad(mi + 1)}-${pad(m[1])}`;
+      }
+    }
+    return null;
+  }
+  // DD-MMM equality (year-independent) – used for the Scores column-B match
+  function sameDayMonth(v, iso) { const x = valueToIso(v); return !!x && x.slice(5) === iso.slice(5); }
+  function valueToDayNum(v) {
+    if (v === null || v === undefined || v === '') return null;
+    const iso = valueToIso(v);
+    if (iso) return Number(iso.slice(8, 10));
+    if (typeof v === 'number') return (v >= 1 && v <= 31 && Number.isInteger(v)) ? v : null;
+    const m = String(v).match(/(?:^|\D)(\d{1,2})(?!\d)/);
+    if (m) { const n = Number(m[1]); return n >= 1 && n <= 31 ? n : null; }
+    return null;
+  }
+  function findKey(row, rx) { return Object.keys(row).find(k => rx.test(String(k).trim())); }
+  function rowIso(row) { const k = findKey(row, /date/i); return k ? valueToIso(row[k]) : null; }
+  function rowDayNum(row, idx) {
+    const dk = findKey(row, /^(day|#|no\.?|number)\b/i);
+    if (dk) { const n = valueToDayNum(row[dk]); if (n) return n; }
+    const iso = rowIso(row);
+    if (iso) return Number(iso.slice(8, 10));
+    return idx + 1;
+  }
+  function dayLabel(row, idx) {
+    const iso = rowIso(row);
+    return iso ? isoToDisplay(iso) : `December ${rowDayNum(row, idx)}`;
+  }
+  function beerName(row) {
+    const k = findKey(row, /(beer|name|title|product)/i);
+    if (k && row[k] !== '') return String(row[k]).trim();
+    const v = Object.entries(row).filter(([key, val]) => !/^(day|date|#)/i.test(key) && String(val).trim() !== '').map(([, val]) => String(val).trim());
+    return v[0] || 'Mystery Advent Beer';
+  }
+  function beerSubtitle(row) {
+    const parts = [];
+    const b = findKey(row, /(brewery|brewer|maker|brand)/i); if (b && row[b]) parts.push(row[b]);
+    const s = findKey(row, /(style|type|category)/i); if (s && row[s]) parts.push(row[s]);
+    return parts.length ? parts.join(' • ') : 'December tasting selection';
+  }
+
+  // Map the chosen calendar date to a schedule row: exact date first, then day-of-December
+  function scheduleIndexForIso(iso) {
+    const rows = state.scheduleRows;
+    let i = rows.findIndex(r => rowIso(r) === iso);
+    if (i !== -1) return i;
+    i = rows.findIndex(r => rowIso(r) && rowIso(r).slice(5) === iso.slice(5));
+    if (i !== -1) return i;
+    if (iso.slice(5, 7) === '12') {
+      const d = Number(iso.slice(8, 10));
+      i = rows.findIndex((r, idx) => !rowIso(r) && rowDayNum(r, idx) === d);
+      if (i !== -1) return i;
+    }
+    return -1;
+  }
+
+  // Row in Scores whose column B date equals the chosen Tasting date
+  function scoreRowForSchedule() {
+    const m = state.scoresMatrix, iso = state.selectedIso;
+    for (let r = 1; r < m.length; r++) if (valueToIso((m[r] || [])[DATE_COL]) === iso) return r;   // exact date
+    for (let r = 1; r < m.length; r++) if (sameDayMonth((m[r] || [])[DATE_COL], iso)) return r;   // same DD-MMM
+    return -1;
+  }
+
+  // ======================================================================
+  // WORKBOOK LOADING
+  // ======================================================================
+  function sheetAoA(ws) {
+    if (!ws || !ws['!ref']) return [];
+    const rg = XLSX.utils.decode_range(ws['!ref']); rg.s.c = 0; rg.s.r = 0;   // force start at A1
+    return XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true, range: rg, blankrows: true });
+  }
+  function findSheet(wb, name) { const l = name.toLowerCase(); return wb.SheetNames.find(n => n.trim().toLowerCase() === l) || null; }
+
+  function loadWorkbook(wb, mode, name) {
+    const sName = findSheet(wb, SCHEDULE_TAB);
+    if (!sName) { toast(`No tab named "${SCHEDULE_TAB}" in this workbook.`, 'error'); return false; }
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sName], { defval: '', raw: true }).filter(r => Object.values(r).some(v => String(v).trim() !== ''));
+    if (!rows.length) { toast(`The "${SCHEDULE_TAB}" tab is empty.`, 'error'); return false; }
+    const scName = findSheet(wb, SCORES_TAB);
+    let scores = scName ? sheetAoA(wb.Sheets[scName]) : [];
+    if (!scores.length) {
+      scores = [['Day', 'Taster 1'], ...rows.map((r, i) => [rowIso(r) || `Day ${rowDayNum(r, i)}`, ''])];
+      if (!scName) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(scores), SCORES_TAB);
+    }
+    Object.assign(state, { workbook: wb, scheduleRows: rows, scoresMatrix: scores, sourceMode: mode, sourceName: name || '' });
+    const saved = loadSettings();
+    if (!state.selectedTaster && TASTERS.some(t => t.name === saved.taster)) state.selectedTaster = saved.taster;
+    const missing = TASTERS.filter(t => !(scores[0] || []).some(h => norm(h) === norm(t.name)));
+    if (missing.length) toast(`Scores tab header row has no column for: ${missing.map(t => t.name).join(', ')} – using columns D–H.`, 'info');
+    updateStatus(); populateUsers(); renderScheduleDetails(); applySelectedDate(state.selectedIso);
+    $('emptyState').classList.add('hidden'); $('appMain').classList.remove('hidden');
+    return true;
+  }
+
+  function readWorkbookFromArrayBuffer(buf) {
+    if (buf.byteLength > MAX_FILE_BYTES) throw new Error('Workbook is larger than 5 MB.');
+    const head = new Uint8Array(buf.slice(0, 4));
+    const isZip = head[0] === 0x50 && head[1] === 0x4b;          // .xlsx
+    const isOle = head[0] === 0xd0 && head[1] === 0xcf;          // legacy .xls
+    if (!isZip && !isOle) throw new Error('This is not an Excel file.');
+    return XLSX.read(buf, { type: 'array', cellFormula: true, cellHTML: false, cellStyles: true, cellDates: false, bookVBA: false, WTF: false });
+  }
+
+  // ======================================================================
+  // RENDERING (no untrusted innerHTML anywhere)
+  // ======================================================================
+  function updateStatus() {
+    const dot = $('connectionDot'), label = $('connectionLabel');
+    const map = {
+      onedrive: ['bg-emerald-400', `OneDrive live: ${state.sourceName}`],
+      local: ['bg-sky-400', `Local file: ${state.sourceName} (download & re-share after voting)`],
+      none: ['bg-rose-400', 'No workbook loaded']
+    };
+    const [c, t] = map[state.sourceMode] || map.none;
+    dot.className = `w-2 h-2 rounded-full inline-block ${c}`; label.textContent = t;
+    $('downloadUpdatedBtn').classList.toggle('hidden', !state.workbook);
+  }
+
+  function populateUsers() {
+    const sel = $('userColumnSelect'), conf = $('confirmUserColSelect');
+    sel.replaceChildren(); conf.replaceChildren();
+    sel.add(new Option('— Choose your name —', ''));
+    TASTERS.forEach(t => {
+      sel.add(new Option(t.name, t.name));
+      conf.add(new Option(`${t.name} (column ${XLSX.utils.encode_col(tasterCol(t.name))})`, t.name));
+    });
+    sel.value = state.selectedTaster; conf.value = state.selectedTaster || TASTERS[0].name;
+  }
+
+  function applySelectedDate(iso) {
+    state.selectedIso = iso;
+    $('datePicker').value = iso;
+    $('dateDisplay').textContent = isoToDisplay(iso);
+    $('todayBadge').classList.toggle('hidden', iso !== todayIso());
+    state.selectedDayIndex = scheduleIndexForIso(iso);
+    renderBeer(); renderScores(); renderSummary();
+  }
+
+  // Static "Schedule details": header + first entry of the December schedule tab, rendered once per load
+  function renderScheduleDetails() {
+    const grid = $('beerParametersGrid'); grid.replaceChildren();
+    const row = state.scheduleRows[0]; if (!row) return;
+    Object.entries(row).forEach(([k, v]) => {
+      if (String(k).startsWith('__EMPTY')) return;
+      let disp = (v === '' || v === null || v === undefined) ? '—' : String(v);
+      if (/date/i.test(k)) { const iso = valueToIso(v); if (iso) disp = isoToDisplay(iso); }
+      const item = el('div', 'flex flex-col gap-1 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5');
+      item.append(el('dt', 'text-xs font-semibold text-stone-500', String(k)), el('dd', 'text-xs font-bold text-stone-900 leading-relaxed', disp));
+      grid.appendChild(item);
+    });
+  }
+
+  function renderBeer() {
+    const idx = state.selectedDayIndex, row = state.scheduleRows[idx];
+    const hasScoreRow = scoreRowForSchedule() > 0;
+    $('openVoteBtn').disabled = !hasScoreRow;
+    $('openVoteBtn').classList.toggle('opacity-40', !hasScoreRow);
+    if (!row) {
+      if (hasScoreRow) { $('beerDayLabel').textContent = isoToDisplay(state.selectedIso); $('beerNameTitle').textContent = beerOfDay() || 'Beer of the day'; $('beerSubtitle').textContent = ''; $('modalBeerTitle').textContent = `${isoToDisplay(state.selectedIso)}: ${beerOfDay()}`; updateScorePill(); return; }
+      $('beerDayLabel').textContent = isoToDisplay(state.selectedIso);
+      $('beerNameTitle').textContent = 'No beer scheduled for this date';
+      $('beerSubtitle').textContent = 'Pick another date with the calendar.';
+      $('existingScorePill').textContent = '—';
+      return;
+    }
+    const name = beerOfDay() || beerName(row);
+    $('beerDayLabel').textContent = dayLabel(row, idx);
+    $('beerNameTitle').textContent = name;
+    $('beerSubtitle').textContent = beerSubtitle(row);
+    $('modalBeerTitle').textContent = `${dayLabel(row, idx)}: ${name}`;
+    updateScorePill();
+  }
+
+  // Beer of the day = Scores tab column C on the row whose column B matches the Tasting date
+  const NAME_COL = 2;
+  function beerOfDay() {
+    const r = scoreRowForSchedule();
+    const v = r > 0 ? String((state.scoresMatrix[r] || [])[NAME_COL] ?? '').trim() : '';
+    return v;
+  }
+
+  // ---- Internet review (Wikipedia: free, no API key, works from a shared file) ----
+  const reviewCache = {};
+  const WIKI = 'https://en.wikipedia.org';
+  async function wikiJson(url) {
+    const res = await fetch(url, { cache: 'no-store', referrerPolicy: 'no-referrer', credentials: 'omit' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+  async function fetchReview(query) {
+    if (reviewCache[query]) return reviewCache[query];
+    const words = query.split(/\s+-\s+|\s+/).filter(Boolean);
+    const attempts = [query + ' beer', query, words.slice(0, 2).join(' ') + ' beer'];
+    for (const q of attempts) {
+      const s = await wikiJson(`${WIKI}/w/api.php?action=query&list=search&format=json&origin=*&srlimit=3&srsearch=${encodeURIComponent(q)}`);
+      const hits = (s.query && s.query.search) || [];
+      for (const hit of hits) {
+        const sum = await wikiJson(`${WIKI}/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`);
+        if (sum.type === 'disambiguation' || !sum.extract) continue;
+        const text = sum.extract.toLowerCase();
+        if (!/(beer|brew|ale|lager|stout|ipa|abv|pilsner|porter)/.test(text)) continue;  // must be about beer
+        const out = { title: sum.title, extract: sum.extract, url: (sum.content_urls && sum.content_urls.desktop && sum.content_urls.desktop.page) || `${WIKI}/wiki/${encodeURIComponent(hit.title)}` };
+        reviewCache[query] = out; return out;
+      }
+    }
+    reviewCache[query] = null; return null;
+  }
+
+  let reviewSeq = 0;
+  async function renderSummary() {
+    const body = $('summaryBody');
+    const name = beerOfDay();
+    const dateTxt = isoToDisplay(state.selectedIso);
+    const heading = el('p', 'text-xs font-bold uppercase tracking-wider text-amber-900', name ? `${dateTxt} - ${name}` : dateTxt);
+    if (!name) { body.replaceChildren(heading, el('p', '', 'No beer listed in the Scores tab (column C) for this date.')); return; }
+
+    const googleA = el('a', 'inline-flex text-xs font-semibold text-amber-800 underline', 'More reviews & ratings →');
+    googleA.href = 'https://www.google.com/search?q=' + encodeURIComponent(name + ' beer review');
+    googleA.target = '_blank'; googleA.rel = 'noopener noreferrer';
+
+    body.replaceChildren(heading, el('p', 'text-stone-500 italic', 'Searching the internet for a review…'));
+    const seq = ++reviewSeq;
+    let review = null, failed = false;
+    try { review = await fetchReview(name); } catch (_) { failed = true; }
+    if (seq !== reviewSeq) return; // user moved to another date meanwhile
+
+    if (review) {
+      const p = el('p');
+      const sentences = review.extract;
+      // bold the beer/article title at start if present
+      if (sentences.startsWith(review.title)) { p.append(el('strong', 'text-stone-900', review.title), document.createTextNode(sentences.slice(review.title.length))); }
+      else { p.append(el('strong', 'text-stone-900', review.title + ': '), document.createTextNode(sentences)); }
+      const src = el('a', 'text-[11px] text-stone-500 underline', 'Source: Wikipedia – ' + review.title);
+      src.href = review.url; src.target = '_blank'; src.rel = 'noopener noreferrer';
+      body.replaceChildren(heading, p, src, el('br'), googleA);
+    } else {
+      body.replaceChildren(heading,
+        el('p', '', failed ? 'Could not reach the internet to fetch a review.' : `No online review found automatically for “${name}”.`),
+        googleA);
+    }
+  }
+
+  function updateScorePill() {
+    const pill = $('existingScorePill');
+    if (!state.selectedTaster) { pill.textContent = 'Choose your name'; pill.className = 'text-[11px] font-medium px-2 py-0.5 rounded bg-amber-100 text-amber-800'; return; }
+    const r = scoreRowForSchedule();
+    const v = r > 0 ? state.scoresMatrix[r][tasterCol(state.selectedTaster)] : '';
+    const has = v !== undefined && v !== '' && v !== null;
+    pill.textContent = has ? `Current: ${v}/10` : 'Not voted yet';
+    pill.className = has ? 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800' : 'text-[11px] font-medium px-2 py-0.5 rounded bg-stone-200 text-stone-700';
+  }
+
+  // Leaderboard = Scores tab columns B..I, starting at the 01-Dec row
+  const BOARD_COLS = [
+    { c: 1, h: 'Date' }, { c: 2, h: 'Beer Name' }, { c: 3, h: 'Francois' }, { c: 4, h: 'Jeremy' },
+    { c: 5, h: 'Lawrence' }, { c: 6, h: 'Philippe' }, { c: 7, h: 'Stefan' }, { c: 8, h: 'Average' }
+  ];
+  function firstBoardRow() {
+    const m = state.scoresMatrix;
+    for (let r = 1; r < m.length; r++) { const iso = valueToIso((m[r] || [])[DATE_COL]); if (iso && iso.slice(5) === '12-01') return r; }
+    return 4; // fallback: skip the first 4 rows
+  }
+  function fmtCell(c, v) {
+    if (v === '' || v === undefined || v === null) return '—';
+    if (c === DATE_COL) { const iso = valueToIso(v); return iso ? isoToDisplay(iso) : String(v); }
+    if (typeof v === 'number') return c >= 3 ? (Math.round(v * 100) / 100).toString() : String(v);
+    return String(v);
+  }
+  function renderScores() {
+    const table = $('scoresPreviewTable'); table.replaceChildren();
+    const m = state.scoresMatrix; if (!m.length) return;
+    const selCol = state.selectedTaster ? tasterCol(state.selectedTaster) : -1;
+    const thead = el('thead', 'bg-stone-100 text-stone-700'), hr = el('tr');
+    BOARD_COLS.forEach(({ c, h }) => hr.appendChild(el('th', `px-3 py-2.5 font-bold whitespace-nowrap ${c === selCol ? 'bg-amber-100' : ''}`, h)));
+    thead.appendChild(hr);
+    const tbody = el('tbody', 'divide-y divide-stone-100');
+    const active = scoreRowForSchedule();
+    for (let r = firstBoardRow(); r < m.length; r++) {
+      const row = m[r] || [];
+      if (!valueToIso(row[DATE_COL]) && BOARD_COLS.every(({ c }) => String(row[c] ?? '').trim() === '')) continue; // skip blank rows
+      const tr = el('tr', r === active ? 'bg-amber-50 font-semibold' : '');
+      BOARD_COLS.forEach(({ c }) => {
+        const target = r === active && c === selCol;
+        tr.appendChild(el('td', `px-3 py-2 whitespace-nowrap ${target ? 'bg-amber-200 font-extrabold' : 'text-stone-700'} ${c === 8 ? 'font-bold' : ''}`, fmtCell(c, row[c])));
+      });
+      tbody.appendChild(tr);
+    }
+    table.append(thead, tbody);
+  }
+
+  // ======================================================================
+  // VOTING
+  // ======================================================================
+  function average() { return Number((CRITERIA.reduce((a, c) => a + Number(c.value), 0) / CRITERIA.length).toFixed(2)); }
+
+  function openVote() {
+    if (!state.selectedTaster) { toast('Choose your name in the Taster list first.', 'error'); $('userColumnSelect').focus(); return; }
+    if (scoreRowForSchedule() < 0) { toast(`No row in the Scores tab has ${isoToDisplay(state.selectedIso)} in column B.`, 'error'); return; }
+    const list = $('criteriaList'); list.replaceChildren();
+    CRITERIA.forEach((crit, i) => {
+      const box = el('div', 'bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-2');
+      const top = el('div', 'flex items-center justify-between gap-2');
+      const lbl = el('div'); lbl.append(el('span', 'text-xs font-bold text-stone-900', crit.label), el('span', 'text-[11px] text-stone-500 block', crit.hint));
+      const val = el('span', 'text-base font-extrabold text-amber-600 bg-amber-100 px-2.5 py-0.5 rounded-lg tabular-nums', String(crit.value));
+      top.append(lbl, val);
+      const sl = el('input', 'flex-1'); Object.assign(sl, { type: 'range', min: 1, max: 10, step: 0.5, value: crit.value });
+      sl.setAttribute('aria-label', crit.label);
+      sl.addEventListener('input', () => { crit.value = Math.min(10, Math.max(1, Number(sl.value))); val.textContent = String(crit.value); $('liveAverageDisplay').textContent = average().toFixed(1); });
+      const bar = el('div', 'flex items-center gap-3'); bar.append(el('span', 'text-[10px] font-bold text-stone-400', '1'), sl, el('span', 'text-[10px] font-bold text-stone-400', '10'));
+      box.append(top, bar); list.appendChild(box);
+    });
+    $('liveAverageDisplay').textContent = average().toFixed(1);
+    $('votingStepRatings').classList.remove('hidden'); $('votingStepConfirm').classList.add('hidden');
+    $('voteModal').classList.remove('hidden');
+  }
+
+  function showConfirm() {
+    $('finalAverageBig').textContent = `${average().toFixed(2)} / 10`;
+    $('criteriaBreakdownText').textContent = CRITERIA.map(c => `${c.label}: ${c.value}`).join(' • ');
+    $('confirmUserColSelect').value = state.selectedTaster;
+    updateTargetBadge();
+    $('votingStepRatings').classList.add('hidden'); $('votingStepConfirm').classList.remove('hidden');
+  }
+
+  function updateTargetBadge() {
+    const r = scoreRowForSchedule();
+    const name = $('confirmUserColSelect').value, c = tasterCol(name);
+    $('confirmDayText').textContent = `Tasting date ${isoToDisplay(state.selectedIso)} → Scores row ${r + 1} (column B) • ${name} → column ${XLSX.utils.encode_col(c)}`;
+    $('targetCellBadge').textContent = `${SCORES_TAB}!${XLSX.utils.encode_col(c)}${r + 1}`;
+  }
+
+  async function commitVote() {
+    if (state.busy) return;
+    const avg = average();
+    if (!(avg >= 1 && avg <= 10)) { toast('Invalid score.', 'error'); return; }
+    const m = state.scoresMatrix;
+    const idx = state.selectedDayIndex;
+    const userName = $('confirmUserColSelect').value;
+    const c = tasterCol(userName);
+    if (c < 0) { toast('Choose a taster.', 'error'); return; }
+    const r = scoreRowForSchedule();
+    if (r < 0) { toast(`No row in the Scores tab has ${isoToDisplay(state.selectedIso)} in column B.`, 'error'); return; }
+    const newHeader = null, newRowLabel = null;
+    const existing = m[r] ? m[r][c] : '';
+    if (existing !== '' && existing !== undefined && !confirm(`${userName} already has ${existing}/10 for this day. Overwrite?`)) return;
+
+    state.busy = true; $('confirmSaveBtn').disabled = true;
+    try {
+      if (state.sourceMode === 'onedrive') await writeToOneDrive(r, c, avg, newHeader, newRowLabel);
+      // update local model
+      while (m[r].length <= c) m[r].push('');
+      m[r][c] = avg;
+      const sn = findSheet(state.workbook, SCORES_TAB) || SCORES_TAB;
+      const ws = state.workbook.Sheets[sn], addr = XLSX.utils.encode_cell({ r, c });
+      ws[addr] = { t: 'n', v: avg };                                   // touch ONLY this cell; formulas elsewhere stay
+      const rg = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+      if (r > rg.e.r || c > rg.e.c) { rg.e.r = Math.max(rg.e.r, r); rg.e.c = Math.max(rg.e.c, c); ws['!ref'] = XLSX.utils.encode_range(rg); }
+      if (state.sourceMode === 'local') await saveLocalInPlace();
+      state.selectedTaster = userName; saveSettings({ taster: userName });
+      populateUsers(); renderScores(); updateScorePill();
+      $('voteModal').classList.add('hidden');
+      $('closedSummaryText').textContent = `Recorded ${avg}/10 for ${(beerOfDay() || 'this beer')} under ${userName}.` +
+        (state.sourceMode === 'onedrive' ? ' Saved directly to the shared OneDrive workbook.'
+          : state.fileHandle ? ` Saved into the original file “${state.sourceName}”.`
+          : ' Your browser could not save in place, so the updated file was downloaded – replace the original with it.');
+      $('appMain').classList.add('hidden'); $('closedScreen').classList.remove('hidden');
+      toast('Spreadsheet updated', 'success');
+    } catch (e) {
+      toast(`Save failed: ${e.message}`, 'error');
+    } finally { state.busy = false; $('confirmSaveBtn').disabled = false; }
+  }
+
+  function downloadExcel() {
+    if (!state.workbook) return;
+    const base = (state.sourceName || 'Beer_Advent').replace(/\.xlsx?$/i, '').replace(/[^\w\- ]+/g, '_');
+    XLSX.writeFile(state.workbook, `${base}.xlsx`, { cellStyles: true });
+  }
+
+  // ======================================================================
+  // ONEDRIVE / MICROSOFT GRAPH
+  // ======================================================================
+  function shareToken(url) {
+    const b = btoa(unescape(encodeURIComponent(url))).replace(/=+$/, '').replace(/\//g, '_').replace(/\+/g, '-');
+    return 'u!' + b;
+  }
+  async function graph(path, opts) {
+    const res = await fetch(GRAPH + path, Object.assign({ cache: 'no-store', referrerPolicy: 'no-referrer' }, opts, {
+      headers: Object.assign({ Authorization: `Bearer ${state.oneDrive.token}` }, (opts && opts.headers) || {})
+    }));
+    if (!res.ok) throw new Error(`Microsoft Graph error ${res.status}`);
+    return res;
+  }
+
+  async function connectOneDrive() {
+    const status = $('oneDriveStatusMsg');
+    const setStatus = (t, cls) => { status.textContent = t; status.className = `text-xs ${cls || 'text-stone-400'}`; };
+    let url;
+    try { url = validateShareUrl($('oneDriveUrlInput').value); } catch (e) { setStatus(e.message, 'text-rose-400'); return; }
+    const clientId = $('msalClientIdInput').value.trim();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(clientId)) { setStatus('Enter a valid Azure/Entra App Client ID (GUID).', 'text-amber-300'); return; }
+    if (location.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      setStatus('Microsoft sign-in cannot run from a file opened as an attachment (file://). Use “Open shared Excel” + upload instead, or host this page on https.', 'text-amber-300');
+      return;
+    }
+    if (typeof msal === 'undefined') { setStatus('Sign-in library failed to load (offline?).', 'text-rose-400'); return; }
+    try {
+      setStatus('Signing in with Microsoft…');
+      const app = new msal.PublicClientApplication({
+        auth: { clientId, authority: 'https://login.microsoftonline.com/common', redirectUri: location.origin + location.pathname },
+        cache: { cacheLocation: 'sessionStorage', storeAuthStateInCookie: false }
+      });
+      await app.initialize();
+      const scopes = ['Files.ReadWrite.All']; // .All is required to write to a file shared BY someone else
+      const login = await app.loginPopup({ scopes });
+      const tok = await app.acquireTokenSilent({ scopes, account: login.account });
+      state.oneDrive = { token: tok.accessToken };
+      setStatus('Opening shared workbook…');
+      const item = await (await graph(`/shares/${shareToken(url)}/driveItem`)).json();
+      if (!/\.xlsx$/i.test(item.name || '')) throw new Error('The shared item is not an .xlsx workbook.');
+      if ((item.size || 0) > MAX_FILE_BYTES) throw new Error('Workbook is larger than 5 MB.');
+      const driveId = item.parentReference.driveId, itemId = item.id;
+      const buf = await (await graph(`/drives/${encodeURIComponent(driveId)}/items/${encodeURIComponent(itemId)}/content`)).arrayBuffer();
+      Object.assign(state.oneDrive, { driveId, itemId });
+      if (loadWorkbook(readWorkbookFromArrayBuffer(buf), 'onedrive', item.name)) {
+        saveSettings({ shareUrl: url, clientId });
+        setStatus(`Connected to “${item.name}”.`, 'text-emerald-400');
+        $('sourcePanel').classList.add('hidden');
+        toast('OneDrive workbook loaded', 'success');
+      }
+    } catch (e) { setStatus(`OneDrive error: ${e.message}`, 'text-rose-400'); }
+  }
+
+  async function writeToOneDrive(r, c, value, newHeader, newRowLabel) {
+    const { driveId, itemId } = state.oneDrive;
+    const sheet = encodeURIComponent((findSheet(state.workbook, SCORES_TAB) || SCORES_TAB).replace(/'/g, "''"));
+    const base = `/drives/${encodeURIComponent(driveId)}/items/${encodeURIComponent(itemId)}/workbook/worksheets('${sheet}')`;
+    const patch = (addr, values) => graph(`${base}/range(address='${addr}')`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values }) });
+    const addr = `${XLSX.utils.encode_col(c)}${r + 1}`;
+    if (newHeader) await patch(`${XLSX.utils.encode_col(c)}1`, [[newHeader]]);
+    if (newRowLabel) await patch(`A${r + 1}`, [[newRowLabel]]);
+    await patch(addr, [[value]]);
+  }
+
+  // ======================================================================
+  // LOCAL FILE
+  // ======================================================================
+  const XLSX_TYPES = [{ description: 'Excel workbook', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }];
+  async function pickLocalFile() {
+    if (window.showOpenFilePicker) {
+      try {
+        const [h] = await window.showOpenFilePicker({ types: XLSX_TYPES, multiple: false });
+        const ok = await h.requestPermission({ mode: 'readwrite' });
+        if (ok !== 'granted') { toast('Write permission is needed to save votes into the file.', 'error'); return; }
+        state.fileHandle = h;
+        await reloadFromHandle(true);
+      } catch (e) { if (e.name !== 'AbortError') toast(`Could not open file: ${e.message}`, 'error'); }
+    } else {
+      $('excelFileInput').click();   // fallback (Firefox/Safari/mobile): read-only, saves by download
+    }
+  }
+  async function reloadFromHandle(first) {
+    const file = await state.fileHandle.getFile();
+    if (file.size > MAX_FILE_BYTES) throw new Error('File is larger than 5 MB.');
+    const wb = readWorkbookFromArrayBuffer(await file.arrayBuffer());
+    if (loadWorkbook(wb, 'local', file.name) && first) { toast(`Loaded “${file.name}”`, 'success'); $('sourcePanel').classList.add('hidden'); }
+  }
+  async function saveLocalInPlace() {
+    const out = XLSX.write(state.workbook, { bookType: 'xlsx', type: 'array', cellStyles: true });
+    if (state.fileHandle) {
+      const w = await state.fileHandle.createWritable();   // overwrites the original file
+      await w.write(new Blob([out])); await w.close();
+    } else {
+      const a = el('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      a.download = state.sourceName || 'Beer_Advent.xlsx'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+  }
+  // Re-read the workbook from its source (used by "Back to app")
+  async function refreshFromSource() {
+    try {
+      if (state.sourceMode === 'onedrive' && state.oneDrive && state.oneDrive.itemId) {
+        const buf = await (await graph(`/drives/${encodeURIComponent(state.oneDrive.driveId)}/items/${encodeURIComponent(state.oneDrive.itemId)}/content`)).arrayBuffer();
+        loadWorkbook(readWorkbookFromArrayBuffer(buf), 'onedrive', state.sourceName);
+      } else if (state.sourceMode === 'local' && state.fileHandle) {
+        await reloadFromHandle(false);
+      } else if (state.workbook) {
+        loadWorkbook(state.workbook, state.sourceMode, state.sourceName);
+      }
+      toast('Refreshed from the Excel file', 'info');
+    } catch (e) { toast(`Refresh failed: ${e.message}`, 'error'); }
+  }
+
+  function handleLocalFile(file) {
+    state.fileHandle = null;
+    if (!file) return;
+    if (!/\.xlsx?$/i.test(file.name)) { toast('Please choose an .xlsx file.', 'error'); return; }
+    if (file.size > MAX_FILE_BYTES) { toast('File is larger than 5 MB.', 'error'); return; }
+    const rd = new FileReader();
+    rd.onload = () => {
+      try { if (loadWorkbook(readWorkbookFromArrayBuffer(rd.result), 'local', file.name)) { toast(`Loaded “${file.name}”`, 'success'); $('sourcePanel').classList.add('hidden'); } }
+      catch (e) { toast(`Could not read file: ${e.message}`, 'error'); }
+    };
+    rd.onerror = () => toast('Could not read file.', 'error');
+    rd.readAsArrayBuffer(file);
+  }
+
+  // ======================================================================
+  // WIRING
+  // ======================================================================
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof XLSX === 'undefined') { $('libError').classList.remove('hidden'); return; }
+    try { if (window.lucide) lucide.createIcons(); } catch (_) {}
+
+    const saved = loadSettings();
+    $('oneDriveUrlInput').value = saved.shareUrl || DEFAULT_SHARE_URL;
+    $('msalClientIdInput').value = saved.clientId || DEFAULT_CLIENT_ID;
+    $('defaultFileLink').href = DEFAULT_SHARE_URL;
+    $('datePicker').value = state.selectedIso;
+    if (location.protocol === 'file:') $('fileModeNote').classList.remove('hidden');
+
+    $('toggleSourceBtn').addEventListener('click', () => $('sourcePanel').classList.toggle('hidden'));
+    $('emptyOpenSource').addEventListener('click', () => $('sourcePanel').classList.remove('hidden'));
+    $('resetUrlBtn').addEventListener('click', () => { $('oneDriveUrlInput').value = DEFAULT_SHARE_URL; saveSettings({ shareUrl: DEFAULT_SHARE_URL }); toast('Default shared workbook restored', 'info'); });
+    $('openShareBtn').addEventListener('click', () => {
+      try { const u = validateShareUrl($('oneDriveUrlInput').value); window.open(u, '_blank', 'noopener,noreferrer'); } catch (e) { toast(e.message, 'error'); }
+    });
+    $('excelFileInput').addEventListener('change', (e) => { handleLocalFile(e.target.files && e.target.files[0]); e.target.value = ''; });
+    $('connectOneDriveBtn').addEventListener('click', connectOneDrive);
+    $('downloadUpdatedBtn').addEventListener('click', downloadExcel);
+    $('closedDownloadBtn').addEventListener('click', downloadExcel);
+
+    // Date picker: defaults to today, calendar lets you choose any other date
+    $('datePicker').addEventListener('change', (e) => { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) applySelectedDate(e.target.value); });
+    $('dateDisplay').addEventListener('click', () => $('calendarBtn').click());
+    $('calendarBtn').addEventListener('click', () => { const p = $('datePicker'); if (p.showPicker) { try { p.showPicker(); return; } catch (_) {} } p.focus(); });
+    $('todayBtn').addEventListener('click', () => applySelectedDate(todayIso()));
+    const shift = (n) => { const [y, m, d] = state.selectedIso.split('-').map(Number); const dt = new Date(y, m - 1, d + n); applySelectedDate(`${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`); };
+    $('prevDayBtn').addEventListener('click', () => shift(-1));
+    $('nextDayBtn').addEventListener('click', () => shift(1));
+
+    $('userColumnSelect').addEventListener('change', (e) => { const v = e.target.value; state.selectedTaster = TASTERS.some(t => t.name === v) ? v : ''; saveSettings({ taster: state.selectedTaster }); updateScorePill(); renderScores(); });
+    $('openVoteBtn').addEventListener('click', openVote);
+    ['closeModalBtn', 'cancelVoteBtn'].forEach(id => $(id).addEventListener('click', () => $('voteModal').classList.add('hidden')));
+    $('reviewVoteBtn').addEventListener('click', showConfirm);
+    $('reVoteBtn').addEventListener('click', () => { $('votingStepConfirm').classList.add('hidden'); $('votingStepRatings').classList.remove('hidden'); });
+    $('confirmUserColSelect').addEventListener('change', updateTargetBadge);
+    $('confirmSaveBtn').addEventListener('click', commitVote);
+    $('reopenAppBtn').addEventListener('click', async () => { $('closedScreen').classList.add('hidden'); $('appMain').classList.remove('hidden'); await refreshFromSource(); });
+    $('pickFileBtn').addEventListener('click', pickLocalFile);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('voteModal').classList.add('hidden'); });
+  });
+})();
+</script>
+
+
+</body></html>
