@@ -574,7 +574,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
 
  <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-3">
   <h3 class="text-sm font-bold">Leaderboard – Scores tab</h3>
-  <div class="board-scroll rounded-xl border border-stone-200"><table id="scoresPreviewTable" class="min-w-[900px] w-full text-xs text-left"></table></div>
+  <div class="board-scroll rounded-xl border border-stone-200"><table id="scoresPreviewTable" class="min-w-[1300px] w-full text-xs text-left"></table></div>
  </div>
 </main>
 
@@ -627,6 +627,19 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
     { name: 'Philippe', col: 6 }, { name: 'Stefan', col: 7 }
   ];
   const DATE_COL = 1; // column B
+  const DETAIL_COL = 10; // column K: per-criterion scores, one line per taster
+  function criteriaLine(name, avg) {
+    return `${name}: ` + CRITERIA.map(c => `${c.label} ${c.value}`).join(', ') + ` (Avg ${avg})`;
+  }
+  // Add this taster's line, or replace it if they already voted; other tasters' lines are kept
+  function mergeDetail(existing, name, avg) {
+    const lines = String(existing ?? '').split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+      .filter(l => norm(l.split(':')[0]) !== norm(name));
+    lines.push(criteriaLine(name, avg));
+    const order = TASTERS.map(t => norm(t.name));
+    lines.sort((a, b) => { const ia = order.indexOf(norm(a.split(':')[0])), ib = order.indexOf(norm(b.split(':')[0])); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    return lines.join('\n');
+  }
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
   function tasterCol(name) {
     const t = TASTERS.find(x => x.name === name); if (!t) return -1;
@@ -967,7 +980,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
   // Leaderboard = Scores tab columns B..I, starting at the 01-Dec row
   const BOARD_COLS = [
     { c: 1, h: 'Date' }, { c: 2, h: 'Beer Name' }, { c: 3, h: 'Francois' }, { c: 4, h: 'Jeremy' },
-    { c: 5, h: 'Lawrence' }, { c: 6, h: 'Philippe' }, { c: 7, h: 'Stefan' }, { c: 8, h: 'Average' }
+    { c: 5, h: 'Lawrence' }, { c: 6, h: 'Philippe' }, { c: 7, h: 'Stefan' }, { c: 8, h: 'Average' }, { c: DETAIL_COL, h: 'Criteria scores' }
   ];
   function firstBoardRow() {
     const m = state.scoresMatrix;
@@ -995,7 +1008,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
       const tr = el('tr', r === active ? 'bg-amber-50 font-semibold' : '');
       BOARD_COLS.forEach(({ c }) => {
         const target = r === active && c === selCol;
-        tr.appendChild(el('td', `px-3 py-2 whitespace-nowrap ${target ? 'bg-amber-200 font-extrabold' : 'text-stone-700'} ${c === 8 ? 'font-bold' : ''}`, fmtCell(c, row[c])));
+        tr.appendChild(el('td', `px-3 py-2 ${c === DETAIL_COL ? 'whitespace-pre-line min-w-[380px] text-[11px]' : 'whitespace-nowrap'} ${target ? 'bg-amber-200 font-extrabold' : 'text-stone-700'} ${c === 8 ? 'font-bold' : ''}`, fmtCell(c, row[c])));
       });
       tbody.appendChild(tr);
     }
@@ -1062,18 +1075,17 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
     try {
       if (state.sourceMode === 'onedrive') await writeToOneDrive(r, c, avg, newHeader, newRowLabel);
       // update local model
-      while (m[r].length <= c) m[r].push('');
+      while (m[r].length <= Math.max(c, DETAIL_COL)) m[r].push('');
       m[r][c] = avg;
+      if (state.sourceMode !== 'onedrive') m[r][DETAIL_COL] = mergeDetail(m[r][DETAIL_COL], userName, avg);
       const sn = findSheet(state.workbook, SCORES_TAB) || SCORES_TAB;
       const ws = state.workbook.Sheets[sn], addr = XLSX.utils.encode_cell({ r, c });
-      ws[addr] = { t: 'n', v: avg };                                   // touch ONLY this cell; formulas elsewhere stay
-      // Excel note on the cell with the per-criterion breakdown (replaces any previous note on that cell)
-      const noteText = [`${userName} – ${isoToDisplay(state.selectedIso)} – ${beerOfDay() || 'beer'}`,
-        ...CRITERIA.map(cr => `${cr.label}: ${cr.value}`), `Average: ${avg}`].join('\n');
-      ws[addr].c = [{ a: safeCellText(userName), t: noteText }];
-      ws[addr].c.hidden = true;   // shows on hover, like a normal Excel note
+      ws[addr] = { t: 'n', v: avg };                                   // touch ONLY the score cell + column K
+      const kAddr = XLSX.utils.encode_cell({ r, c: DETAIL_COL });
+      ws[kAddr] = Object.assign({}, ws[kAddr] || {}, { t: 's', v: m[r][DETAIL_COL] }); delete ws[kAddr].f; delete ws[kAddr].w;
+      if (!ws[kAddr].s) ws[kAddr].s = { alignment: { wrapText: true, vertical: 'top' } };
       const rg = XLSX.utils.decode_range(ws['!ref'] || 'A1');
-      if (r > rg.e.r || c > rg.e.c) { rg.e.r = Math.max(rg.e.r, r); rg.e.c = Math.max(rg.e.c, c); ws['!ref'] = XLSX.utils.encode_range(rg); }
+      if (r > rg.e.r || DETAIL_COL > rg.e.c) { rg.e.r = Math.max(rg.e.r, r); rg.e.c = Math.max(rg.e.c, DETAIL_COL); ws['!ref'] = XLSX.utils.encode_range(rg); }
       if (state.sourceMode === 'local') await saveLocalInPlace();
       state.selectedTaster = userName; saveSettings({ taster: userName });
       populateUsers(); renderScores(); updateScorePill();
@@ -1158,6 +1170,12 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
     if (newHeader) await patch(`${XLSX.utils.encode_col(c)}1`, [[newHeader]]);
     if (newRowLabel) await patch(`A${r + 1}`, [[newRowLabel]]);
     await patch(addr, [[value]]);
+    const kAddr = `${XLSX.utils.encode_col(DETAIL_COL)}${r + 1}`;
+    let current = '';
+    try { const g = await (await graph(`${base}/range(address='${kAddr}')?$select=values`)).json(); current = (g.values && g.values[0] && g.values[0][0]) || ''; } catch (_) {}
+    const merged = mergeDetail(current, $('confirmUserColSelect').value, value);
+    await patch(kAddr, [[merged]]);
+    const m = state.scoresMatrix; while (m[r].length <= DETAIL_COL) m[r].push(''); m[r][DETAIL_COL] = merged;
   }
 
   // ======================================================================
