@@ -613,7 +613,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
   // ======================================================================
   const DEFAULT_SHARE_URL = "https://1drv.ms/x/c/c18cfba15157fe3b/IQCBbMkvY4RHRIgM1OXkvnpMAbOySQxw79h47yLSpzg_-r8?e=R5y2ps";
   // Optional: paste your Entra/Azure app Client ID here so testers don't have to type it.
-  const DEFAULT_CLIENT_ID = "94036d8d-88e5-4ba5-b48f-e475935ce9f0";
+  const DEFAULT_CLIENT_ID = "";
   const SCHEDULE_TAB = "December schedule";
   const SCORES_TAB = "Scores";
   const MAX_FILE_BYTES = 5 * 1024 * 1024;           // 5 MB cap for uploaded workbooks
@@ -1067,6 +1067,11 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer}
       const sn = findSheet(state.workbook, SCORES_TAB) || SCORES_TAB;
       const ws = state.workbook.Sheets[sn], addr = XLSX.utils.encode_cell({ r, c });
       ws[addr] = { t: 'n', v: avg };                                   // touch ONLY this cell; formulas elsewhere stay
+      // Excel note on the cell with the per-criterion breakdown (replaces any previous note on that cell)
+      const noteText = [`${userName} – ${isoToDisplay(state.selectedIso)} – ${beerOfDay() || 'beer'}`,
+        ...CRITERIA.map(cr => `${cr.label}: ${cr.value}`), `Average: ${avg}`].join('\n');
+      ws[addr].c = [{ a: safeCellText(userName), t: noteText }];
+      ws[addr].c.hidden = true;   // shows on hover, like a normal Excel note
       const rg = XLSX.utils.decode_range(ws['!ref'] || 'A1');
       if (r > rg.e.r || c > rg.e.c) { rg.e.r = Math.max(rg.e.r, r); rg.e.c = Math.max(rg.e.c, c); ws['!ref'] = XLSX.utils.encode_range(rg); }
       if (state.sourceMode === 'local') await saveLocalInPlace();
